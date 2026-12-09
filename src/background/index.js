@@ -358,6 +358,7 @@ async function computeDeepSignals(tabId, domain, payload, claimedText, currentUr
   const terms = legalAnalysis.terms ?? {};
   if (terms.unfilledTemplate) signals.unfilledTemplate = terms.unfilledTemplate;
   if (terms.subscription) signals.subscriptionTerms = terms.subscription;
+  if (terms.partnerDelivery) signals.partnerDeliveryUpsell = terms.partnerDelivery;
 
   const { candidate, checksumValid, registry } = legalAnalysis.companyCheck;
   if (candidate) {

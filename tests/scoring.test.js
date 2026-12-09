@@ -309,3 +309,9 @@ test('a subscription in a shop’s terms is scored and quoted', () => {
   assert.deepEqual(verdict.reasons.map((r) => [r.id, r.weight]), [['subscription-terms', 25]]);
   assert.match(verdict.reasons[0].message, /29,90 € par mois/);
 });
+
+test('a paid partner delivery in the terms is scored and quoted', () => {
+  const verdict = computeScore({ partnerDeliveryUpsell: 'notre site partenaire' });
+  assert.deepEqual(verdict.reasons.map((r) => [r.id, r.weight]), [['partner-delivery-upsell', 20]]);
+  assert.match(verdict.reasons[0].message, /notre site partenaire/);
+});

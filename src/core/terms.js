@@ -63,6 +63,33 @@ export function findSubscriptionTerms(text) {
   return null;
 }
 
+// Another site to pay on for a faster delivery, after the order: the
+// second half of a known scam. Choosing a pick-up point on a carrier's
+// site is no such thing, so it takes the partner site, delivery, speed and
+// money all in the same passage.
+const PARTNER_SITE = /sites?\s+(?:web\s+|internet\s+)?partenaires?|plateformes?\s+partenaires?|boutiques?\s+partenaires?|partner\s+(?:site|website|store|platform)s?|redirig[ée]e?s?\s+vers\s+(?:un|une|le|la|notre|nos)\s+(?:site|plateforme|partenaire)|redirected\s+to\s+(?:a|our|the)\s+partner/gi;
+const DELIVERY = /livr|exp[ée]di|achemin|deliver|ship/i;
+const SPEED = /rapide|express|prioritaire|plus\s+t[ôo]t|en\s+\d+\s*(?:à|-|–)\s*\d+\s*jours|faster|priority|expedited/i;
+const MONEY = /pay|r[ée]gl|suppl[ée]ment|frais|co[uû]t|tarif|\bfees?\b|\bcharge|\bcost|\bprice|\d\s*€|€\s*\d|\beur\b/i;
+const PARTNER_WINDOW = 250;
+
+/**
+ * The passage where the terms send the buyer to a partner site to pay for
+ * a faster delivery, or null.
+ * @param {string|null} text
+ * @returns {string|null}
+ */
+export function findPartnerDeliveryUpsell(text) {
+  if (!text) return null;
+  for (const match of text.matchAll(PARTNER_SITE)) {
+    const start = Math.max(match.index - PARTNER_WINDOW, 0);
+    const window = text.slice(start, match.index + match[0].length + PARTNER_WINDOW);
+    if (DELIVERY.test(window) && SPEED.test(window) && MONEY.test(window)) {
+      return quote(text, Math.max(match.index - 60, 0), match.index + match[0].length + 60).replace(/^\S*\s/, '');
+    }
+  }
+  return null;
+}
 
 /**
  * Everything the terms give away, for background/legal.js.
@@ -72,5 +99,6 @@ export function findTermsClues(text) {
   return {
     unfilledTemplate: findUnfilledTemplate(text),
     subscription: findSubscriptionTerms(text),
+    partnerDelivery: findPartnerDeliveryUpsell(text),
   };
 }

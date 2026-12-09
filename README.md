@@ -40,6 +40,7 @@ No single check proves a site is a scam; the score combines them and shows every
 - **Anonymous seller**: no legal page gives a company form, a registration number or an address, so the seller can't be identified at all.
 - **Unfilled terms**: the operator left without a name ("exploité par" and nothing after it) or a placeholder never replaced ("[Nom de la société]"). A genuine seller writes its own name in its terms.
 - **Subscription in a shop's terms**: a paid subscription or membership with a recurring charge. Some sites take a membership fee every month after a cheap first order.
+- **Paid delivery on a partner site**: the terms send buyers to a partner site to pay for a faster delivery, where a known scam has them pay for their order a second time.
 - **SIRET/SIREN numbers**: checks that the number is well-formed, exists in the official registry, belongs to an active company and matches the site's name.
 - **Shop detection**: prices in euros and cart wording in French or English (product structured data works in any language).
 

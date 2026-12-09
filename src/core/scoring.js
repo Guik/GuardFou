@@ -229,6 +229,10 @@ export function computeScore(signals) {
     reasons.push({ id: 'subscription-terms', weight: 25, message: t('reasonSubscriptionTerms', signals.subscriptionTerms) });
   }
 
+  if (signals.partnerDeliveryUpsell) {
+    reasons.push({ id: 'partner-delivery-upsell', weight: 20, message: t('reasonPartnerDeliveryUpsell', signals.partnerDeliveryUpsell) });
+  }
+
   // SIRET/SIREN cross-referenced against the official French company
   // registry (recherche-entreprises.api.gouv.fr). A checksum failure is
   // weighted lighter since it could just be a typo; the registry-backed

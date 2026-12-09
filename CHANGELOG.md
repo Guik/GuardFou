@@ -14,6 +14,7 @@ isn't released.
 - New warning sign: no legal page identifies the seller, with no company form, registration number or address anywhere.
 - New warning sign: terms left as a template, such as "This site is operated by" with no name after it, or "[Company name]".
 - New warning sign: a shop's terms announcing a paid subscription or membership with a recurring charge, as sites that charge every month after a cheap first order do.
+- New warning sign: terms sending buyers to a partner site to pay for a faster delivery, where a known scam has them pay for their order a second time.
 
 ### Français
 
@@ -21,6 +22,7 @@ isn't released.
 - Nouveau signe d'alerte : aucune page légale ne permet d'identifier le vendeur, ni forme juridique, ni numéro d'immatriculation, ni adresse.
 - Nouveau signe d'alerte : des conditions restées à l'état de modèle, comme « Ce site est exploité par » sans nom derrière, ou « [Nom de la société] ».
 - Nouveau signe d'alerte : des conditions de boutique qui annoncent un abonnement ou une adhésion payante avec un prélèvement récurrent, comme les sites qui prélèvent chaque mois après une première commande à petit prix.
+- Nouveau signe d'alerte : des conditions qui renvoient vers un site partenaire pour payer une livraison plus rapide, où une arnaque connue fait payer la commande une seconde fois.
 
 ## 0.1.7
 

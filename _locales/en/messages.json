@@ -218,6 +218,9 @@
   "reasonSubscriptionTerms": {
     "message": "The shop's terms announce a paid subscription or membership (“$1”): some sites charge every month after a cheap first order."
   },
+  "reasonPartnerDeliveryUpsell": {
+    "message": "The terms send you to a partner site to pay for a faster delivery (“$1”): a known scam has buyers pay for their order a second time there."
+  },
   "reasonNoindex": {
     "message": "The page asks search engines not to list it, which on a new domain helps a site stay out of sight."
   },

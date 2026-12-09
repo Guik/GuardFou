@@ -218,6 +218,9 @@
   "reasonSubscriptionTerms": {
     "message": "Les conditions de la boutique annoncent un abonnement ou une adhésion payante (« $1 ») : certains sites prélèvent chaque mois après une première commande à petit prix."
   },
+  "reasonPartnerDeliveryUpsell": {
+    "message": "Les conditions renvoient vers un site partenaire pour payer une livraison plus rapide (« $1 ») : une arnaque connue y fait payer la commande une seconde fois."
+  },
   "reasonNoindex": {
     "message": "La page demande aux moteurs de recherche de ne pas la référencer, ce qui, sur un domaine récent, permet à un site de rester discret."
   },

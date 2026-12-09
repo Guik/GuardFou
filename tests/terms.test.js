@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findUnfilledTemplate, findSubscriptionTerms } from '../src/core/terms.js';
+import { findUnfilledTemplate, findSubscriptionTerms, findPartnerDeliveryUpsell } from '../src/core/terms.js';
 
 // From mirotte.com's terms of use (2026-12-09), as the page's text reads.
 const MIROTTE_TERMS = '1. Informations Générales Ce site web accessible à l’adresse mirotte.com est exploité par Toutefois, l’utilisation de ce site est régie par les présentes Conditions d’Utilisation.';
@@ -37,3 +37,12 @@ test('a free loyalty programme or a one-off order is not a subscription', () => 
   assert.equal(findSubscriptionTerms('Abonnez-vous à notre newsletter pour recevoir nos offres.'), null);
 });
 
+test('a partner site to pay on for faster delivery is found', () => {
+  assert.ok(findPartnerDeliveryUpsell('Pour une livraison plus rapide en 3 à 5 jours, vous serez redirigé vers notre site partenaire où des frais supplémentaires de 17 € vous seront demandés.'));
+  assert.ok(findPartnerDeliveryUpsell('Express delivery is available through our partner website for an additional fee.'));
+});
+
+test('choosing a pick-up point on a carrier’s site is not an upsell', () => {
+  assert.equal(findPartnerDeliveryUpsell('Vous serez redirigé vers le site de notre partenaire Mondial Relay pour choisir votre point relais.'), null);
+  assert.equal(findPartnerDeliveryUpsell('Nos sites partenaires : Fnac, Darty.'), null);
+});
