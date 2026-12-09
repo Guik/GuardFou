@@ -361,7 +361,8 @@ const CONDITIONAL_LEGAL_MENTIONS = [
     // clear from context.
     // `\b` doesn't work after "€" (not a word character) — it only
     // belongs on the "euros?" branch, not shared across the alternation.
-    test: (t) => /capital\s+social/i.test(t) || /\bcapital\s*:?\s*[\d][\d.,\s]*\s*(?:€|euros?\b)/i.test(t),
+    // "Capital de : 120.000,00 EUR" (momox-shop.fr) counts too.
+    test: (t) => /capital\s+social/i.test(t) || /\bcapital\s*(?:de\s*)?:?\s*[\d][\d.,\s]*\s*(?:€|eur(?:os?)?\b)/i.test(t),
   },
   {
     key: 'vat',

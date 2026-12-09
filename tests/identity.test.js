@@ -360,6 +360,12 @@ test('checkMandatoryLegalMentions recognises "Capital : <amount> €" with the e
   assert.equal(result.conditional.find((m) => m.key === 'capital').present, true);
 });
 
+test('"capital de : <amount> EUR" is a share capital too (momox-shop.fr)', () => {
+  const capital = (text) => checkMandatoryLegalMentions(text).conditional.find((m) => m.key === 'capital').present;
+  assert.equal(capital('SAS au capital de: 120.000,00 EUR'), true);
+  assert.equal(capital('Un capital de confiance auprès de nos clients'), false);
+});
+
 test('extractPhysicalAddress does not bleed into the next field when there is no comma before the postal code', () => {
   const text = 'Siège social: 104 rue de Maubeuge 75010 PARIS Immatriculation: RCS Paris B 321045395';
   assert.equal(extractPhysicalAddress(text), '104 rue de Maubeuge 75010 PARIS');
