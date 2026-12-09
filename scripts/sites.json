@@ -1,0 +1,303 @@
+[
+  {
+    "url": "https://mirotte.com/product/hotel-des-animaux-soigneurs-playmobil-71742/",
+    "kind": "scam",
+    "note": "Cheap first order, then a paid faster delivery on a partner site and monthly charges (reviews on franceverif, signal-arnaques). Terms say \"exploité par\" with no name; no company anywhere; Danish phone numbers.",
+    "expect": [
+      "red"
+    ],
+    "must": [
+      "unfilled-template",
+      "anonymous-seller"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 69,
+      "band": "red",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "unfilled-template",
+        "anonymous-seller"
+      ]
+    }
+  },
+  {
+    "url": "https://www.bestmobilierdesign.com/",
+    "kind": "scam",
+    "note": "Designer furniture at -70/-80 %, domain registered 2026-05-07 at Cloud Yuqu, terms of use instead of a legal notice. Behind Cloudflare.",
+    "expect": [
+      "orange",
+      "red"
+    ]
+  },
+  {
+    "url": "https://mario-boutique.fr/",
+    "kind": "dropshipping",
+    "note": "Hong Kong virtual office (Beverley Commercial Centre). Dropshipping is not scored; its address must not be missed.",
+    "expect": [
+      "green",
+      "orange"
+    ],
+    "never": [
+      "anonymous-seller"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 16,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions"
+      ]
+    }
+  },
+  {
+    "url": "https://warmlydecor.com/",
+    "kind": "dropshipping",
+    "note": "Ships from Asia per its FAQ; gives no seller address or company, so anonymous-seller is right.",
+    "expect": [
+      "green",
+      "orange"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 27,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "anonymous-seller",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.myareadesign.com/",
+    "kind": "legit",
+    "note": "Italian design retailer (I Fasano S.r.l.), long made-to-order delivery times.",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "anonymous-seller",
+      "unfilled-template"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 0,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.lepetitballon.com/policies/terms-of-service",
+    "kind": "legit",
+    "note": "Wine-box subscription shop: its terms describe recurring charges, which it offers openly.",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "subscription-terms",
+      "anonymous-seller"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 1,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.lepetitballon.com/",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "subscription-terms"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 0,
+      "band": "green",
+      "reasons": [
+        "legal-page-missing",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.chausson-materiaux.fr/",
+    "kind": "legit",
+    "note": "The brand a clone impersonated in Oct 2026.",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "brand-domain-mismatch",
+      "brand-lookalike-domain"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 7,
+      "band": "green",
+      "reasons": [
+        "company-name-mismatch",
+        "incomplete-legal-mentions",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.adepem.com/",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 0,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://respire.co/",
+    "kind": "legit",
+    "note": "Small Shopify shop.",
+    "expect": [
+      "green"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 8,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions"
+      ]
+    }
+  },
+  {
+    "url": "https://www.jimmyfairly.com/",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 0,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "dnssec-ok",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.decathlon.fr/",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "brand-domain-mismatch"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 0,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.cdiscount.com/",
+    "kind": "legit",
+    "note": "Marketplace with a paid membership (Cdiscount à Volonté).",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "subscription-terms",
+      "partner-delivery-upsell"
+    ],
+    "last": {
+      "date": "2026-12-09",
+      "score": 7,
+      "band": "green",
+      "reasons": [
+        "incomplete-legal-mentions",
+        "domain-old"
+      ]
+    }
+  },
+  {
+    "url": "https://www.fnac.com/",
+    "kind": "legit",
+    "note": "Paid membership (Fnac+), marketplace sellers. Bot protection often stops automated visits.",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "subscription-terms",
+      "partner-delivery-upsell"
+    ]
+  },
+  {
+    "url": "https://www.darty.com/",
+    "kind": "legit",
+    "note": "Paid subscription (Darty Max).",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "subscription-terms"
+    ]
+  },
+  {
+    "url": "https://www.boulanger.com/",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ]
+  },
+  {
+    "url": "https://www.leroymerlin.fr/",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ]
+  },
+  {
+    "url": "https://www.maisonsdumonde.com/FR/fr",
+    "kind": "legit",
+    "note": "Furniture: long delivery times are normal.",
+    "expect": [
+      "green"
+    ]
+  },
+  {
+    "url": "https://www.laredoute.fr/",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ]
+  },
+  {
+    "url": "https://www.sezane.com/fr",
+    "kind": "legit",
+    "expect": [
+      "green"
+    ]
+  }
+]

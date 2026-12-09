@@ -12,6 +12,7 @@ npm run test:e2e      # browser tests in Chromium and Firefox (needs `npx playwr
 npm run lint          # Mozilla's extension linter
 npm run build         # unsigned web-ext-artifacts/guardfou-<version>.xpi
 npm run build:chrome  # web-ext-artifacts/chrome-guardfou-<version>.zip for the Chrome Web Store
+npm run check:sites   # the extension on real shops, compared with scripts/sites.json (see below)
 ```
 
 An unsigned `.xpi` can be loaded temporarily from `about:debugging`, or installed in Firefox Developer Edition with `xpinstall.signatures.required` set to `false`. To try the extension in Chrome, see [Install](README.md#install).
@@ -84,6 +85,18 @@ A domain carrying a brand's exact name under another extension (`chronopost.net`
 `src/data/dropshipping.js` lists registered-office addresses rented to many dropshipping shops at once, usually a company secretary's address in Hong Kong. Add one only after seeing it on several unrelated shops, with a `pattern` that matches how it is written and a `source` saying where. `ASIAN_SELLER_PLACES` in the same file holds the places that put a seller's address in Hong Kong or mainland China: cities and provinces, not the country name alone, since "fabriqué en Chine" says nothing about the seller.
 
 These clues only feed the optional dropshipping alert, never the risk score. The rules are in `src/core/dropshipping.js` and tested in `tests/dropshipping.test.js`.
+
+## Checking real sites
+
+`scripts/sites.json` lists real shops GuardFou has been checked on: scams, dropshipping shops and genuine shops that a rule could wrongly hit (a wine-box subscription, an Italian seller, marketplaces with a paid membership). For each one, `expect` gives the acceptable bands, `must` the reasons that have to show up, `never` those that must not, and `last` the result of the latest run.
+
+`npm run check:sites` loads the extension in Playwright's Chromium, visits each site once and compares its verdict. A site whose bot protection blocks the visit, or that isn't taken for a shop, is reported as unverifiable rather than failed. Options:
+
+- `npm run check:sites -- mirotte lepetitballon` checks only the URLs containing these words;
+- `--update` records each verified result in `last`;
+- `--headed` shows the browser, which some bot protections let through (Decathlon, Cdiscount).
+
+Run it before a release when a rule has changed, and add a site whenever one comes up: a scam GuardFou missed, or a genuine shop it wrongly flagged. It reaches real sites, so it is not run in CI.
 
 ## Adding a language
 
