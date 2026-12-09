@@ -40,6 +40,8 @@ export const THRESHOLDS = { orange: 30, red: 60 };
  *    carry their own { key, weight, present }
  *    (from core/identity.js's checkMandatoryLegalMentions, only when a
  *    legal page was found — mutually exclusive with legalPageMissing)
+ *  - unfilledTemplate, subscriptionTerms, partnerDeliveryUpsell: string |
+ *    null — the passage of the terms that gives it away (core/terms.js)
  *  - siretInvalidChecksum: boolean (a SIRET/SIREN was found but fails Luhn)
  *  - siretNotFound: boolean (checksum-valid SIRET/SIREN absent from the
  *    official French company registry)
@@ -214,6 +216,11 @@ export function computeScore(signals) {
     if (!present('legalForm') && !present('siren') && !present('address')) {
       reasons.push({ id: 'anonymous-seller', weight: 15, message: t('reasonAnonymousSeller') });
     }
+  }
+
+  // A genuine seller writes its own name in its terms.
+  if (signals.unfilledTemplate) {
+    reasons.push({ id: 'unfilled-template', weight: 25, message: t('reasonUnfilledTemplate', signals.unfilledTemplate) });
   }
 
   // SIRET/SIREN cross-referenced against the official French company

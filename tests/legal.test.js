@@ -103,6 +103,13 @@ test('a host firewall\'s "Checking your browser" page is read through the tab to
   assert.equal(analysis.legal.present, true);
 });
 
+test('what the terms give away travels with the legal analysis', async () => {
+  const viaPage = async () => ({ ok: true, html: '<p>Ce site web accessible à l’adresse exemple.com est exploité par</p><p>Toutefois, les présentes conditions…</p>' });
+  const analysis = await getLegalPageAnalysis(['https://exemple.fr/waf454/terms'], 'fr', { viaPage });
+  assert.match(analysis.terms.unfilledTemplate, /exploité par$/);
+  assert.equal((await getLegalPageAnalysis([], 'fr')).terms.unfilledTemplate, null);
+});
+
 test('the tab is not asked when the direct request works or simply failed', async () => {
   const viaPageCalls = [];
   const viaPage = async (url) => { viaPageCalls.push(url); return { ok: true, html: LEGAL_HTML }; };

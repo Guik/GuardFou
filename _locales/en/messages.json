@@ -212,6 +212,9 @@
   "reasonAnonymousSeller": {
     "message": "No legal page identifies the seller: no company form, registration number or address."
   },
+  "reasonUnfilledTemplate": {
+    "message": "The site's terms are a template nobody filled in (“$1”): a genuine seller writes its own name there."
+  },
   "reasonNoindex": {
     "message": "The page asks search engines not to list it, which on a new domain helps a site stay out of sight."
   },

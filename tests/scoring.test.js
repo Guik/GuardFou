@@ -297,3 +297,9 @@ test('a seller with no company form, registration number or address is anonymous
   assert.ok(!ids({ legalMentions: addressOnly }).includes('anonymous-seller'));
   assert.ok(!ids({ legalPageMissing: true }).includes('anonymous-seller'));
 });
+
+test('terms left as a template are scored and quoted', () => {
+  const verdict = computeScore({ unfilledTemplate: 'est exploité par' });
+  assert.deepEqual(verdict.reasons.map((r) => [r.id, r.weight]), [['unfilled-template', 25]]);
+  assert.match(verdict.reasons[0].message, /est exploité par/);
+});

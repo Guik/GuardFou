@@ -4,6 +4,7 @@ import { stripHtmlToText, extractContactLinks, extractPhysicalAddress, analyzeLe
 import { extractSirenOrSiret, isValidSirenOrSiret, extractPublisherStatements } from '../core/siret.js';
 import { getCompanyInfo } from './companyRegistry.js';
 import { findDropshippingClues } from '../core/dropshipping.js';
+import { findTermsClues } from '../core/terms.js';
 
 /**
  * Fetches and analyzes a site's legal-notice page(s) — mentions légales,
@@ -49,11 +50,11 @@ export async function getLegalPageAnalysis(legalUrls, declaredLang, { viaPage } 
   if (!textAnalysis) return emptyAnalysis(declaredLang);
 
   // publisherText is missing from analyses cached before it existed.
-  const { address, legal, mandatoryMentions, publisherText = '', dropshipping, companyNumber: { candidate, checksumValid } } = textAnalysis;
+  const { address, legal, mandatoryMentions, publisherText = '', dropshipping, terms, companyNumber: { candidate, checksumValid } } = textAnalysis;
   // Only look up a number whose checksum passes — no point wasting a
   // registry request on an obviously fabricated one.
   const registry = candidate && checksumValid ? await getCompanyInfo(candidate.digits) : null;
-  return { address, unreadable: false, legal, mandatoryMentions, publisherText, dropshipping, companyCheck: { candidate, checksumValid, registry } };
+  return { address, unreadable: false, legal, mandatoryMentions, publisherText, dropshipping, terms, companyCheck: { candidate, checksumValid, registry } };
 }
 
 const UNREADABLE = Symbol('unreadable');
@@ -63,7 +64,8 @@ const UNREADABLE = Symbol('unreadable');
 // 4-5: dropshipping clues, then the shop saying it ships from Asia.
 // 6: the legal form, address and VAT number of a seller elsewhere in the EU.
 // 7: a delivery delay explained by making on order, the maker or the carrier is skipped.
-const LEGAL_ANALYSIS_VERSION = 7;
+// 8: what the terms give away (core/terms.js).
+const LEGAL_ANALYSIS_VERSION = 8;
 
 // A site that blocked us is asked again after a day, not on every page view:
 // retrying each time is exactly what gets a visitor's IP flagged as a bot.
@@ -115,6 +117,7 @@ function analyzeText(text, declaredLang) {
     mandatoryMentions: checkMandatoryLegalMentions(text),
     publisherText: extractPublisherStatements(text),
     dropshipping: findDropshippingClues(text),
+    terms: findTermsClues(text),
     companyNumber: { candidate, checksumValid: candidate ? isValidSirenOrSiret(candidate) : null },
   };
 }
@@ -173,6 +176,7 @@ function emptyAnalysis(declaredLang) {
     mandatoryMentions: null,
     publisherText: '',
     dropshipping: findDropshippingClues(null),
+    terms: findTermsClues(null),
     companyCheck: { candidate: null, checksumValid: null, registry: null },
   };
 }

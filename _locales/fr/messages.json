@@ -212,6 +212,9 @@
   "reasonAnonymousSeller": {
     "message": "Aucune page légale ne permet d'identifier le vendeur : ni forme juridique, ni numéro d'immatriculation, ni adresse."
   },
+  "reasonUnfilledTemplate": {
+    "message": "Les conditions du site sont un modèle que personne n'a rempli (« $1 ») : un vrai commerçant y écrit son propre nom."
+  },
   "reasonNoindex": {
     "message": "La page demande aux moteurs de recherche de ne pas la référencer, ce qui, sur un domaine récent, permet à un site de rester discret."
   },

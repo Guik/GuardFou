@@ -355,6 +355,9 @@ async function computeDeepSignals(tabId, domain, payload, claimedText, currentUr
     signals.legalPageMissing = true;
   }
 
+  const terms = legalAnalysis.terms ?? {};
+  if (terms.unfilledTemplate) signals.unfilledTemplate = terms.unfilledTemplate;
+
   const { candidate, checksumValid, registry } = legalAnalysis.companyCheck;
   if (candidate) {
     if (checksumValid === false) {

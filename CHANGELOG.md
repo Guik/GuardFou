@@ -12,11 +12,13 @@ isn't released.
 
 - The "Checking your browser" page of some hosts' firewalls (Simply.com) is now recognised as bot protection: the shop's legal pages are read through the tab instead of being left out as unreadable.
 - New warning sign: no legal page identifies the seller, with no company form, registration number or address anywhere.
+- New warning sign: terms left as a template, such as "This site is operated by" with no name after it, or "[Company name]".
 
 ### Français
 
 - La page « Checking your browser » du pare-feu de certains hébergeurs (Simply.com) est désormais reconnue comme une protection anti-robots : les pages légales de la boutique sont lues depuis l'onglet au lieu d'être écartées comme illisibles.
 - Nouveau signe d'alerte : aucune page légale ne permet d'identifier le vendeur, ni forme juridique, ni numéro d'immatriculation, ni adresse.
+- Nouveau signe d'alerte : des conditions restées à l'état de modèle, comme « Ce site est exploité par » sans nom derrière, ou « [Nom de la société] ».
 
 ## 0.1.7
 
