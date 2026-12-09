@@ -188,7 +188,9 @@ const EU_COUNTRY_NAMES = [
 ];
 const CITY_WORD = String.raw`[A-ZÀ-Ÿ][\wÀ-ÿ'\-]{1,30}`;
 const EU_ADDRESS_PATTERN = new RegExp(
-  String.raw`\b\d{4,5}\s+${CITY_WORD}(?:\s+${CITY_WORD})?(?:\s*\([A-Z]{2}\))?\s*[,\-–]?\s*(?:${EU_COUNTRY_NAMES.join('|')})\b`,
+  // The country is also often written in capitals ("10317 Berlin, ALLEMAGNE").
+  String.raw`\b\d{4,5}\s+${CITY_WORD}(?:\s+${CITY_WORD})?(?:\s*\([A-Z]{2}\))?\s*[,\-–]?\s*`
+  + String.raw`(?:${[...EU_COUNTRY_NAMES, ...EU_COUNTRY_NAMES.map((name) => name.toUpperCase())].join('|')})\b`,
 );
 
 // A street address written the English way, as sellers outside Europe do

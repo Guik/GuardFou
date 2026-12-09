@@ -424,6 +424,13 @@ test('a seller elsewhere in the EU is recognised by its legal form, address and 
   assert.equal(extractPhysicalAddress('Musterstraße 5, 10115 Berlin, Germany'), '10115 Berlin, Germany');
 });
 
+test('a country written in capitals still makes an EU address (momox-shop.fr)', () => {
+  const text = 'momox SE. Siège social: Schreiberhauer Straße 30, 10317 Berlin, ALLEMAGNE. N° de TVA intracommunautaire : DE266608643';
+  assert.equal(extractPhysicalAddress(text), '10317 Berlin, ALLEMAGNE');
+  const siren = checkMandatoryLegalMentions(text).universal.find((m) => m.key === 'siren').present;
+  assert.equal(siren, true);
+});
+
 test('a VAT number alone, or with a French or no address, does not stand in for a SIREN', () => {
   const fields = (text) => Object.fromEntries(
     Object.values(checkMandatoryLegalMentions(text)).filter(Array.isArray).flat().map((m) => [m.key, m.present]),

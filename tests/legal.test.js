@@ -185,6 +185,8 @@ test('a page drawn by JavaScript is read from the data in its scripts', async ()
   assert.equal(analysis.unreadable, false);
   const present = Object.fromEntries(analysis.mandatoryMentions.universal.map((m) => [m.key, m.present]));
   assert.equal(present.legalForm, true);
+  assert.equal(present.address, true);
+  assert.equal(present.siren, true);
 });
 
 test('a page whose HTML is an empty shell is unreadable, not a page without mentions', async () => {
