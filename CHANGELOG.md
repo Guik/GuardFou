@@ -13,7 +13,7 @@ isn't released.
 - The "Checking your browser" page of some hosts' firewalls (Simply.com) is now recognised as bot protection: the shop's legal pages are read through the tab instead of being left out as unreadable.
 - New warning sign: no legal page identifies the seller, with no company form, registration number or address anywhere.
 - New warning sign: terms left as a template, such as "This site is operated by" with no name after it, or "[Company name]".
-- New warning sign: a shop's terms announcing a paid subscription or membership with a recurring charge, as sites that charge every month after a cheap first order do.
+- New warning sign: a shop's terms announcing a paid subscription or membership with a recurring charge, as sites that charge every month after a cheap first order do. A shop whose pages openly offer a subscription, such as a wine box, is not concerned.
 - New warning sign: terms sending buyers to a partner site to pay for a faster delivery, where a known scam has them pay for their order a second time.
 
 ### Français
@@ -21,7 +21,7 @@ isn't released.
 - La page « Checking your browser » du pare-feu de certains hébergeurs (Simply.com) est désormais reconnue comme une protection anti-robots : les pages légales de la boutique sont lues depuis l'onglet au lieu d'être écartées comme illisibles.
 - Nouveau signe d'alerte : aucune page légale ne permet d'identifier le vendeur, ni forme juridique, ni numéro d'immatriculation, ni adresse.
 - Nouveau signe d'alerte : des conditions restées à l'état de modèle, comme « Ce site est exploité par » sans nom derrière, ou « [Nom de la société] ».
-- Nouveau signe d'alerte : des conditions de boutique qui annoncent un abonnement ou une adhésion payante avec un prélèvement récurrent, comme les sites qui prélèvent chaque mois après une première commande à petit prix.
+- Nouveau signe d'alerte : des conditions de boutique qui annoncent un abonnement ou une adhésion payante avec un prélèvement récurrent, comme les sites qui prélèvent chaque mois après une première commande à petit prix. Une boutique dont les pages proposent ouvertement un abonnement, comme une box de vin, n'est pas concernée.
 - Nouveau signe d'alerte : des conditions qui renvoient vers un site partenaire pour payer une livraison plus rapide, où une arnaque connue fait payer la commande une seconde fois.
 
 ## 0.1.7

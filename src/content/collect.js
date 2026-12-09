@@ -220,6 +220,20 @@
     return cuts;
   }
 
+  // A shop that sells subscriptions says so on its pages (lepetitballon.com's
+  // wine boxes); a site that slips a membership into its terms doesn't.
+  // "Abonnez-vous à notre newsletter" is no such offer.
+  const SUBSCRIPTION_OFFER = /abonnement|abonnez|s['’]abonner|subscription|subscribe/gi;
+  const NEWSLETTER_NEARBY = /newsletter|lettre d['’]information|bons plans|e-?mail|cha[iî]ne|youtube/i;
+  function advertisesSubscription() {
+    const text = document.body?.innerText || '';
+    for (const match of text.matchAll(SUBSCRIPTION_OFFER)) {
+      const around = text.slice(Math.max(0, match.index - 60), match.index + 60);
+      if (!NEWSLETTER_NEARBY.test(around)) return true;
+    }
+    return false;
+  }
+
   function collectPayload() {
     return {
       title: document.title || null,
@@ -233,6 +247,7 @@
       allLinks: getAllLinks(),
       seoMeta: getSeoMeta(),
       priceCuts: getPriceCuts(),
+      advertisesSubscription: advertisesSubscription(),
     };
   }
 

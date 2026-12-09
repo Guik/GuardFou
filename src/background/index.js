@@ -357,7 +357,8 @@ async function computeDeepSignals(tabId, domain, payload, claimedText, currentUr
 
   const terms = legalAnalysis.terms ?? {};
   if (terms.unfilledTemplate) signals.unfilledTemplate = terms.unfilledTemplate;
-  if (terms.subscription) signals.subscriptionTerms = terms.subscription;
+  // Not when the shop offers subscriptions openly on its pages.
+  if (terms.subscription && !payload?.advertisesSubscription) signals.subscriptionTerms = terms.subscription;
   if (terms.partnerDelivery) signals.partnerDeliveryUpsell = terms.partnerDelivery;
 
   const { candidate, checksumValid, registry } = legalAnalysis.companyCheck;
