@@ -455,3 +455,10 @@ test('"Conditions de vente", "Termes et conditions" and a bare "Privacy" are leg
   assert.equal(findLegalLinks([{ text: 'Your privacy choices', href: 'https://shop.it/#consent' }], 'shop.it').length, 0);
   assert.equal(pageLooksLikeOwnLegalDocument(null, 'https://www.myareadesign.com/termes-et-conditions'), true);
 });
+
+test('a street written the English way is an address, ordinary numbers are not', () => {
+  assert.equal(extractPhysicalAddress('Propriétaire : Mario Boutique – 87-105 Chatham Road, Flat/RM 9 4/F, Kowloon, Hong Kong'), '87-105 Chatham Road');
+  assert.equal(extractPhysicalAddress('Acme Co., 350 Fifth Avenue, New York, NY 10118'), '350 Fifth Avenue');
+  assert.equal(extractPhysicalAddress('Livraison en 3 à 5 jours, 30 jours pour changer d’avis.'), null);
+  assert.equal(extractPhysicalAddress('Over 10 Happy Customers love our products'), null);
+});

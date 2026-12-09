@@ -64,8 +64,8 @@ const UNREADABLE = Symbol('unreadable');
 // 4-5: dropshipping clues, then the shop saying it ships from Asia.
 // 6: the legal form, address and VAT number of a seller elsewhere in the EU.
 // 7: a delivery delay explained by making on order, the maker or the carrier is skipped.
-// 8: what the terms give away (core/terms.js).
-const LEGAL_ANALYSIS_VERSION = 8;
+// 8: what the terms give away (core/terms.js). 9: street addresses written the English way.
+const LEGAL_ANALYSIS_VERSION = 9;
 
 // A site that blocked us is asked again after a day, not on every page view:
 // retrying each time is exactly what gets a visitor's IP flagged as a bot.

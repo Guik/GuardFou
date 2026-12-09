@@ -191,16 +191,25 @@ const EU_ADDRESS_PATTERN = new RegExp(
   String.raw`\b\d{4,5}\s+${CITY_WORD}(?:\s+${CITY_WORD})?(?:\s*\([A-Z]{2}\))?\s*[,\-–]?\s*(?:${EU_COUNTRY_NAMES.join('|')})\b`,
 );
 
+// A street address written the English way, as sellers outside Europe do
+// ("87-105 Chatham Road", "350 Fifth Avenue"): a number, one to four
+// capitalised words and the street type.
+const INTERNATIONAL_STREET_PATTERN = new RegExp(
+  String.raw`\b\d{1,5}(?:\s*[-–]\s*\d{1,5})?[A-Za-z]?,?\s+(?:[A-Z][\wÀ-ÿ'’.-]*\s+){1,4}`
+  + String.raw`(?:Road|Street|Avenue|Boulevard|Lane|Drive|Parkway|Highway|Rd|St|Ave|Blvd)\b`,
+);
+
 /**
  * A very rough best-effort guess at a postal address in free text: a French
  * one ("12 rue des Lilas, 75001 Paris"), or else the postcode, city and
- * country of a seller elsewhere in the EU ("70015 Noci (BA) Italy"). Returns
+ * country of a seller elsewhere in the EU ("70015 Noci (BA) Italy"), or else
+ * a street written the English way ("87-105 Chatham Road"). Returns
  * null when nothing matching is found — this is a weak heuristic, not a
  * validated address parser.
  * @param {string} text
  */
 export function extractPhysicalAddress(text) {
-  const match = text.match(ADDRESS_PATTERN) ?? text.match(EU_ADDRESS_PATTERN);
+  const match = text.match(ADDRESS_PATTERN) ?? text.match(EU_ADDRESS_PATTERN) ?? text.match(INTERNATIONAL_STREET_PATTERN);
   return match ? match[0].replace(/\s+/g, ' ').trim() : null;
 }
 
