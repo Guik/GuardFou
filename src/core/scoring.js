@@ -207,6 +207,13 @@ export function computeScore(signals) {
         message: total === 1 ? t('reasonIncompleteLegalMentionsOne', list) : t('reasonIncompleteLegalMentionsOther', total, list),
       });
     }
+
+    // No company form, registration number or address anywhere: the seller
+    // can't be identified at all, which is worse than the fields' sum.
+    const present = (key) => universal.some((m) => m.key === key && m.present);
+    if (!present('legalForm') && !present('siren') && !present('address')) {
+      reasons.push({ id: 'anonymous-seller', weight: 15, message: t('reasonAnonymousSeller') });
+    }
   }
 
   // SIRET/SIREN cross-referenced against the official French company

@@ -286,3 +286,14 @@ test('unreadable legal pages are explained but not scored', () => {
   assert.ok(verdict.reasons.some((r) => r.id === 'legal-page-unreadable' && r.weight === 0));
   assert.ok(!verdict.reasons.some((r) => r.id === 'legal-page-missing'));
 });
+
+test('a seller with no company form, registration number or address is anonymous', () => {
+  const field = (key, present) => ({ key, weight: 5, present });
+  const mentions = (present) => ({ universal: [field('legalForm', present), field('siren', present), field('address', present)], conditional: [] });
+  const ids = (signals) => computeScore(signals).reasons.map((r) => r.id);
+  assert.ok(ids({ legalMentions: mentions(false) }).includes('anonymous-seller'));
+  assert.ok(!ids({ legalMentions: mentions(true) }).includes('anonymous-seller'));
+  const addressOnly = { universal: [field('legalForm', false), field('siren', false), field('address', true)], conditional: [] };
+  assert.ok(!ids({ legalMentions: addressOnly }).includes('anonymous-seller'));
+  assert.ok(!ids({ legalPageMissing: true }).includes('anonymous-seller'));
+});
