@@ -448,6 +448,36 @@ export function stripHtmlToText(html) {
   return decodeHtmlEntities(withoutTags).replace(/\s+/g, ' ').trim();
 }
 
+// A JSON string holding an HTML fragment: "<p>momox SE</p>".
+const JSON_STRING = /"(?:[^"\\\n]|\\.){40,}"/g;
+const HTML_FRAGMENT = /<(?:p|br|div|li|strong|b|span|h[1-6]|td|address)\b/i;
+const MAX_EMBEDDED_TEXT = 200_000;
+
+/**
+ * The text of the HTML fragments a page keeps as JSON strings in its inline
+ * scripts, for pages drawn by JavaScript: their HTML holds no visible text,
+ * only the data the script renders. Confirmed on momox-shop.fr, whose legal
+ * notice ("momox SE … HRB 248162 B") only exists as such a string.
+ * @param {string} html
+ */
+export function extractEmbeddedHtmlText(html) {
+  let text = '';
+  for (const [, body] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const [literal] of body.matchAll(JSON_STRING)) {
+      let value;
+      try {
+        value = JSON.parse(literal);
+      } catch {
+        continue;
+      }
+      if (!HTML_FRAGMENT.test(value)) continue;
+      text += ` ${stripHtmlToText(value)}`;
+      if (text.length > MAX_EMBEDDED_TEXT) return text.trim();
+    }
+  }
+  return text.trim();
+}
+
 /**
  * Pulls email/phone contact info out of mailto:/tel: links in the raw HTML.
  * Many sites show a "Nous contacter" link whose visible text never includes

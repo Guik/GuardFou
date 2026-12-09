@@ -7,6 +7,12 @@ const LEGAL_HTML = `<h1>Mentions légales</h1><p>Exemple SAS, capital social 10 
   Siège : 12 rue des Lilas, 75001 Paris. SIRET : 732 829 320 00074. RCS Paris.
   Hébergeur : OVH. Directeur de la publication : Jean Dupont. contact@exemple.fr</p>`;
 
+// momox-shop.fr: the page's HTML holds no text, its script data does.
+const JS_DRAWN_HTML = `<html><head><title>Mentions légales | Exemple</title><script>window.__DATA__ = ${JSON.stringify({
+  impressum: { value: '<p><strong>Exemple SE</strong></p><p>SAS au capital de : 120.000,00 EUR<br>Siège social : Schreiberhauer Straße 30, 10317 Berlin, ALLEMAGNE<br>sous le numéro HRB 248162 B</p><p>N° de TVA intracommunautaire : DE266608643. Hébergeur : Google Cloud EMEA Ltd.</p>' },
+  pageType: 'cms',
+}).replace(/</g, '\\u003c')};</script></head><body><div id="app"></div></body></html>`;
+
 let stored;
 let fetched;
 let failingUrls;
@@ -35,6 +41,8 @@ beforeEach(() => {
     if (failingUrls.has(String(url))) throw new TypeError('network error');
     if (String(url).includes('blocked')) return new Response('<html><head><title>Attention Required! | Cloudflare</title></head><body>Sorry, you have been blocked</body></html>', { status: 403 });
     if (String(url).includes('waf454')) return new Response('<!DOCTYPE html><html lang="en" class="errorpage"><head><title>Checking your browser...</title></head><body><h1>454 Checking your browser</h1></body></html>', { status: 454 });
+    if (String(url).includes('jsapp')) return new Response(JS_DRAWN_HTML);
+    if (String(url).includes('jsshell')) return new Response('<html><head><title>Mentions légales</title><script src="/app.js"></script></head><body><div id="app"></div></body></html>');
     if (String(url).includes('challenge')) return new Response('<html><head><title>Just a moment...</title></head><body>Checking your browser</body></html>');
     return new Response(LEGAL_HTML);
   };
@@ -104,7 +112,7 @@ test('a host firewall\'s "Checking your browser" page is read through the tab to
 });
 
 test('what the terms give away travels with the legal analysis', async () => {
-  const viaPage = async () => ({ ok: true, html: '<p>Ce site web accessible à l’adresse exemple.com est exploité par</p><p>Toutefois, les présentes conditions…</p>' });
+  const viaPage = async () => ({ ok: true, html: '<h1>Conditions d’utilisation</h1><p>Aperçu</p><p>Ce site web accessible à l’adresse exemple.com est exploité par</p><p>Toutefois, les présentes conditions s’appliquent à toute personne qui visite le site, y compris sans rien y acheter.</p>' });
   const analysis = await getLegalPageAnalysis(['https://exemple.fr/waf454/terms'], 'fr', { viaPage });
   assert.match(analysis.terms.unfilledTemplate, /exploité par$/);
   assert.equal((await getLegalPageAnalysis([], 'fr')).terms.unfilledTemplate, null);
@@ -170,4 +178,16 @@ test('a shipping policy that bot protection blocks is not asked again', async ()
   assert.equal(await getShippingPolicyClues(url), null);
   assert.equal(await getShippingPolicyClues(url), null);
   assert.equal(fetched.filter((u) => u === url).length, 1);
+});
+
+test('a page drawn by JavaScript is read from the data in its scripts', async () => {
+  const analysis = await getLegalPageAnalysis(['https://exemple.fr/jsapp/mentions-legales'], 'fr');
+  assert.equal(analysis.unreadable, false);
+  const present = Object.fromEntries(analysis.mandatoryMentions.universal.map((m) => [m.key, m.present]));
+  assert.equal(present.legalForm, true);
+});
+
+test('a page whose HTML is an empty shell is unreadable, not a page without mentions', async () => {
+  const analysis = await getLegalPageAnalysis(['https://exemple.fr/jsshell/mentions-legales'], 'fr');
+  assert.equal(analysis.unreadable, true);
 });

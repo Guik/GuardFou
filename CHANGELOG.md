@@ -16,6 +16,7 @@ isn't released.
 - New warning sign: terms left as a template, such as "This site is operated by" with no name after it, or "[Company name]".
 - New warning sign: a shop's terms announcing a paid subscription or membership with a recurring charge, as sites that charge every month after a cheap first order do. A shop whose pages openly offer a subscription, such as a wine box, is not concerned.
 - New warning sign: terms sending buyers to a partner site to pay for a faster delivery, where a known scam has them pay for their order a second time.
+- Legal pages drawn by JavaScript, whose text only exists in the page's script data (momox-shop.fr), are now read; a page left empty without JavaScript counts as unreadable instead of as a page with no legal mention.
 
 ### Français
 
@@ -25,6 +26,7 @@ isn't released.
 - Nouveau signe d'alerte : des conditions restées à l'état de modèle, comme « Ce site est exploité par » sans nom derrière, ou « [Nom de la société] ».
 - Nouveau signe d'alerte : des conditions de boutique qui annoncent un abonnement ou une adhésion payante avec un prélèvement récurrent, comme les sites qui prélèvent chaque mois après une première commande à petit prix. Une boutique dont les pages proposent ouvertement un abonnement, comme une box de vin, n'est pas concernée.
 - Nouveau signe d'alerte : des conditions qui renvoient vers un site partenaire pour payer une livraison plus rapide, où une arnaque connue fait payer la commande une seconde fois.
+- Les pages légales construites en JavaScript, dont le texte n'existe que dans les données des scripts de la page (momox-shop.fr), sont désormais lues ; une page vide sans JavaScript compte comme illisible au lieu d'une page sans aucune mention légale.
 
 ## 0.1.7
 

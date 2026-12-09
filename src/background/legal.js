@@ -1,6 +1,6 @@
 import { fetchWithTimeout, logIfSlow } from './http.js';
 import { getCached, setCached, CACHE_TTL_MS } from './cache.js';
-import { stripHtmlToText, extractContactLinks, extractPhysicalAddress, analyzeLegalText, checkMandatoryLegalMentions } from '../core/identity.js';
+import { stripHtmlToText, extractEmbeddedHtmlText, extractContactLinks, extractPhysicalAddress, analyzeLegalText, checkMandatoryLegalMentions } from '../core/identity.js';
 import { extractSirenOrSiret, isValidSirenOrSiret, extractPublisherStatements } from '../core/siret.js';
 import { getCompanyInfo } from './companyRegistry.js';
 import { findDropshippingClues } from '../core/dropshipping.js';
@@ -65,7 +65,7 @@ const UNREADABLE = Symbol('unreadable');
 // 6: the legal form, address and VAT number of a seller elsewhere in the EU.
 // 7: a delivery delay explained by making on order, the maker or the carrier is skipped.
 // 8: what the terms give away (core/terms.js). 9: street addresses written the English way.
-const LEGAL_ANALYSIS_VERSION = 9;
+const LEGAL_ANALYSIS_VERSION = 10;
 
 // A site that blocked us is asked again after a day, not on every page view:
 // retrying each time is exactly what gets a visitor's IP flagged as a bot.
@@ -130,12 +130,12 @@ function analyzeText(text, declaredLang) {
  */
 async function fetchPageText(url, viaPage) {
   const direct = await fetchHtml(url);
-  if (direct.ok) return { ok: true, blocked: false, text: pageText(direct.html) };
+  if (direct.ok) return readText(direct.html);
   if (!direct.blocked || !viaPage) return { ok: false, blocked: direct.blocked, text: '' };
   const started = Date.now();
   const fromPage = await viaPage(url).catch(() => null);
   logIfSlow(url, started, `read through the tab: ${fromPage?.ok ? 'ok' : 'failed'}`, !fromPage?.ok);
-  if (fromPage?.ok && !isBotChallenge(fromPage.html)) return { ok: true, blocked: false, text: pageText(fromPage.html) };
+  if (fromPage?.ok && !isBotChallenge(fromPage.html)) return readText(fromPage.html);
   return { ok: false, blocked: true, text: '' };
 }
 
@@ -153,10 +153,20 @@ async function fetchHtml(url) {
   }
 }
 
-// Append mailto:/tel: href targets so contact info shown only as a
-// "Nous contacter" link (not spelled out in visible text) still counts.
-function pageText(html) {
-  return `${stripHtmlToText(html)} ${extractContactLinks(html)}`.trim();
+// Below this, the HTML holds no real page, only what JavaScript fills in:
+// read as it is, a legal page would have every mandatory mention missing.
+const MIN_PAGE_TEXT = 200;
+
+// A page drawn by JavaScript keeps its text in its scripts' data instead
+// (momox-shop.fr): read from there; with nothing there either, the page
+// counts as unreadable rather than empty. Then mailto:/tel: href targets
+// are appended so contact info shown only as a "Nous contacter" link (not
+// spelled out in visible text) still counts.
+function readText(html) {
+  let text = stripHtmlToText(html);
+  if (text.length < MIN_PAGE_TEXT) text = `${text} ${extractEmbeddedHtmlText(html)}`.trim();
+  if (text.length < MIN_PAGE_TEXT) return { ok: false, blocked: false, text: '' };
+  return { ok: true, blocked: false, text: `${text} ${extractContactLinks(html)}`.trim() };
 }
 
 // A bot-protection page served with a 200 status instead of the real page:
@@ -182,7 +192,7 @@ function emptyAnalysis(declaredLang) {
 }
 
 // 2: the shop saying it ships from Asia. 3: explained delivery delays skipped.
-const SHIPPING_ANALYSIS_VERSION = 3;
+const SHIPPING_ANALYSIS_VERSION = 4;
 
 /**
  * Dropshipping clues from the site's shipping policy (or FAQ), where delivery times
