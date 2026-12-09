@@ -299,5 +299,16 @@
     "expect": [
       "green"
     ]
+  },
+  {
+    "url": "https://www.momox-shop.fr/",
+    "kind": "legit",
+    "note": "German seller (momox SE, Berlin, DE VAT number). Its legal pages are drawn by JavaScript: the text is only in the scripts' data.",
+    "expect": [
+      "green"
+    ],
+    "never": [
+      "anonymous-seller"
+    ]
   }
 ]
