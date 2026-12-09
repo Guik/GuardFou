@@ -158,7 +158,9 @@ function pageText(html) {
 
 // A bot-protection page served with a 200 status instead of the real page:
 // its text would read as a legal page with every mandatory mention missing.
-const BOT_CHALLENGE_TITLE = /<title>\s*(Just a moment|Attention Required|Un instant|DDoS-Guard|Access denied)/i;
+// "Checking your browser": the web firewall of the host Simply.com, served
+// with a 454 status (seen on mirotte.com).
+const BOT_CHALLENGE_TITLE = /<title>\s*(Just a moment|Attention Required|Un instant|DDoS-Guard|Access denied|Checking your browser)/i;
 function isBotChallenge(html) {
   return BOT_CHALLENGE_TITLE.test(html.slice(0, 5000));
 }

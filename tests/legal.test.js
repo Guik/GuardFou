@@ -34,6 +34,7 @@ beforeEach(() => {
     }
     if (failingUrls.has(String(url))) throw new TypeError('network error');
     if (String(url).includes('blocked')) return new Response('<html><head><title>Attention Required! | Cloudflare</title></head><body>Sorry, you have been blocked</body></html>', { status: 403 });
+    if (String(url).includes('waf454')) return new Response('<!DOCTYPE html><html lang="en" class="errorpage"><head><title>Checking your browser...</title></head><body><h1>454 Checking your browser</h1></body></html>', { status: 454 });
     if (String(url).includes('challenge')) return new Response('<html><head><title>Just a moment...</title></head><body>Checking your browser</body></html>');
     return new Response(LEGAL_HTML);
   };
@@ -92,6 +93,14 @@ test('a page blocked by bot protection is read through the tab instead', async (
   assert.equal(analysis.unreadable, false);
   assert.equal(analysis.legal.present, true);
   assert.equal(analysis.companyCheck.candidate.digits, '73282932000074');
+});
+
+test('a host firewall\'s "Checking your browser" page is read through the tab too', async () => {
+  const viaPageCalls = [];
+  const viaPage = async (url) => { viaPageCalls.push(url); return { ok: true, html: LEGAL_HTML }; };
+  const analysis = await getLegalPageAnalysis(['https://exemple.fr/waf454/terms-of-use'], 'fr', { viaPage });
+  assert.deepEqual(viaPageCalls, ['https://exemple.fr/waf454/terms-of-use']);
+  assert.equal(analysis.legal.present, true);
 });
 
 test('the tab is not asked when the direct request works or simply failed', async () => {

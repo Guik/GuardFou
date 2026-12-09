@@ -6,6 +6,16 @@ release notes (English as en-US, French as fr) and puts both in the GitHub
 Release. A tag whose version has no section here, or no English section,
 isn't released.
 
+## Unreleased
+
+### English
+
+- The "Checking your browser" page of some hosts' firewalls (Simply.com) is now recognised as bot protection: the shop's legal pages are read through the tab instead of being left out as unreadable.
+
+### Français
+
+- La page « Checking your browser » du pare-feu de certains hébergeurs (Simply.com) est désormais reconnue comme une protection anti-robots : les pages légales de la boutique sont lues depuis l'onglet au lieu d'être écartées comme illisibles.
+
 ## 0.1.7
 
 ### English
