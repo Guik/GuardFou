@@ -18,7 +18,7 @@ On every page you visit, GuardFou computes a risk score from 0 to 100:
 | 30–59 | orange | Be careful |
 | 60–100 | red | High risk, and a warning banner appears on the page |
 
-Click the toolbar icon to see the reasons behind the score, or open the **site identity card** for details: domain dates, registrar, company, legal information, technologies, social links.
+Click the toolbar icon to see the reasons behind the score, or open the **site identity card** for details: domain dates, registrar, company, legal information, technologies, social links. Links under the reasons look the site up on Signal Arnaques, Scamdoc, FranceVerif and VerifSites, where buyers report scams.
 
 No single check proves a site is a scam; the score combines them and shows every reason.
 
@@ -63,6 +63,7 @@ GuardFou has no server and no analytics. To run its checks it contacts:
 | rdap.org, Cloudflare DNS, [HackerTarget](https://hackertarget.com) | The site's IP address (HackerTarget: not for hosting platforms and CDNs) | Hosting details, only when you open the identity card |
 
 - Lookups only run on pages that look like shops or name a known brand, or when you open the identity card. If you check domain age on every site, every domain you visit (except your trusted sites) is sent to rdap.org.
+- The review-site links in the popup send the domain to that site (Scamdoc: to DuckDuckGo, searching scamdoc.com) only when you click them.
 - Results are cached on your device for 7 days; you can clear or disable the cache in the settings.
 - Settings sync through Chrome Sync or Firefox Sync when extension syncing is on (not on Firefox for Android). The cache never leaves your device.
 

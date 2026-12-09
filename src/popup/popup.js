@@ -2,6 +2,7 @@ import { t, uiLanguage } from '../shared/i18n.js';
 import { formatList } from '../core/i18n.js';
 import { timelineEvents, relativeTime, employeeRange, titleCaseCountry, LABELLED_LEGAL_FORMS } from '../core/summary.js';
 import { MAX_LISTED_NEIGHBORS } from '../core/hosting.js';
+import { reviewSiteLinks } from '../core/reviews.js';
 
 const BAND_LABELS = { green: t('bandGreen'), orange: t('bandOrange'), red: t('bandRed') };
 const DATE_FORMAT = new Intl.DateTimeFormat(uiLanguage(), { year: 'numeric', month: 'long', day: 'numeric' });
@@ -136,7 +137,25 @@ function renderScore(verdict) {
       list.appendChild(li);
     }
   }
+  renderReviewLinks(verdict.domain);
+}
 
+/** Links to the sites where buyers report scams, for the domain shown. */
+function renderReviewLinks(domain) {
+  const links = reviewSiteLinks(domain);
+  const list = document.getElementById('reviews-links');
+  list.replaceChildren();
+  for (const { name, url } of links) {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = name;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    li.appendChild(link);
+    list.appendChild(li);
+  }
+  document.getElementById('reviews').hidden = links.length === 0;
 }
 
 /** @param {Array<{id: string, message: string}> | undefined} clues */

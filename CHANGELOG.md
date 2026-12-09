@@ -19,6 +19,7 @@ isn't released.
 - Legal pages drawn by JavaScript, whose text only exists in the page's script data (momox-shop.fr), are now read; a page left empty without JavaScript counts as unreadable instead of as a page with no legal mention.
 - The address of a seller elsewhere in the EU is now recognised when the country is written in capitals ("10317 Berlin, ALLEMAGNE"), so its VAT number stands in for a SIREN as it should.
 - A share capital written "capital de : 120.000,00 EUR" is now recognised.
+- The popup links to what buyers say about the site on Signal Arnaques, Scamdoc, FranceVerif and VerifSites. Nothing is sent to them unless you click.
 
 ### Français
 
@@ -31,6 +32,7 @@ isn't released.
 - Les pages légales construites en JavaScript, dont le texte n'existe que dans les données des scripts de la page (momox-shop.fr), sont désormais lues ; une page vide sans JavaScript compte comme illisible au lieu d'une page sans aucune mention légale.
 - L'adresse d'un vendeur ailleurs dans l'UE est désormais reconnue quand le pays est écrit en majuscules (« 10317 Berlin, ALLEMAGNE ») : son numéro de TVA remplace bien le SIREN.
 - Un capital social écrit « capital de : 120.000,00 EUR » est désormais reconnu.
+- Le popup renvoie vers ce qu'en disent les acheteurs sur Signal Arnaques, Scamdoc, FranceVerif et VerifSites. Rien ne leur est envoyé tant que vous ne cliquez pas.
 
 ## 0.1.7
 

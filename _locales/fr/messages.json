@@ -602,6 +602,9 @@
   "popupDropshippingHint": {
     "message": "Pas une arnaque : les produits sont expédiés par un fournisseur, souvent depuis l'Asie. Attendez-vous à des délais longs et à des retours difficiles."
   },
+  "popupReviewsTitle": {
+    "message": "Ce qu'en disent les acheteurs"
+  },
   "dropshippingVirtualOffice": {
     "message": "Domiciliée au $1, une adresse partagée par de nombreuses boutiques en dropshipping"
   },

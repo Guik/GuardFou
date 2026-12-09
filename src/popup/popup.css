@@ -230,6 +230,40 @@ header img {
   gap: 2px;
 }
 
+/* Review sites ----------------------------------------------------------- */
+.reviews {
+  margin: 0 0 var(--space-4);
+  font-size: 12px;
+}
+
+.reviews-title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.reviews-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.reviews-links a {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.reviews-links a:hover,
+.reviews-links a:focus-visible {
+  background: var(--color-bg-secondary);
+}
+
 /* Reasons ----------------------------------------------------------------- */
 
 .reasons {

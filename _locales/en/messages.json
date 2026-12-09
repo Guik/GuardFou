@@ -602,6 +602,9 @@
   "popupDropshippingHint": {
     "message": "Not a scam: the products are shipped by a supplier, often from Asia. Expect long delivery times and difficult returns."
   },
+  "popupReviewsTitle": {
+    "message": "What buyers say about this site"
+  },
   "dropshippingVirtualOffice": {
     "message": "Registered at $1, an address shared by many dropshipping shops"
   },
