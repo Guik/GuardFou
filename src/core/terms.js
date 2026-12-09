@@ -36,6 +36,33 @@ export function findUnfilledTemplate(text) {
   return null;
 }
 
+// A paid membership in a shop's terms: the word for it, and a recurring
+// charge close by. A free loyalty programme has no recurring price.
+const SUBSCRIPTION = /abonnement|adh[ée]sion|membre\s+(?:premium|vip|privil[eè]ge)|club\s+(?:premium|vip|privil[eè]ge|membre)|membership|subscription|p[ée]riode\s+d['’]\s*essai|essai\s+gratuit|free\s+trial|trial\s+period/gi;
+const RECURRING_CHARGE = /(?:\d+(?:[.,]\d{1,2})?\s*(?:€|eur(?:os?)?\b)|(?:€|\$|£)\s*\d+(?:[.,]\d{1,2})?)\s*(?:\/|par|per|a|every|chaque|tous\s+les|toutes\s+les)\s*(?:mois|semaines?|ans?|ann[ée]es?|month|week|year)|(?:mensuel(?:le)?s?|monthly)\s+(?:de\s+)?\d+(?:[.,]\d{1,2})?\s*(?:€|eur)|renouvel\w*\s+(?:automatiquement|tacitement)|tacite\s+reconduction|reconduit\w*\s+tacitement|pr[ée]l[eè]v\w+\s+(?:automatique\w*|mensuel\w*|chaque\s+mois|tous\s+les\s+mois)|automatically\s+renew\w*|recurring\s+(?:charge|payment|billing)|billed\s+(?:monthly|every\s+month)/i;
+const SUBSCRIPTION_WINDOW = 300;
+
+/**
+ * The passage where a shop's terms announce a paid subscription or
+ * membership with a recurring charge, or null. Shops selling one-off items
+ * have no reason to; sites that take a membership fee after a cheap first
+ * order have to write it somewhere.
+ * @param {string|null} text
+ * @returns {string|null}
+ */
+export function findSubscriptionTerms(text) {
+  if (!text) return null;
+  for (const match of text.matchAll(SUBSCRIPTION)) {
+    const start = Math.max(match.index - SUBSCRIPTION_WINDOW, 0);
+    const window = text.slice(start, match.index + match[0].length + SUBSCRIPTION_WINDOW);
+    const charge = window.match(RECURRING_CHARGE);
+    if (!charge) continue;
+    const chargeAt = start + charge.index;
+    return quote(text, Math.min(match.index, chargeAt), Math.max(match.index + match[0].length, chargeAt + charge[0].length));
+  }
+  return null;
+}
+
 
 /**
  * Everything the terms give away, for background/legal.js.
@@ -44,5 +71,6 @@ export function findUnfilledTemplate(text) {
 export function findTermsClues(text) {
   return {
     unfilledTemplate: findUnfilledTemplate(text),
+    subscription: findSubscriptionTerms(text),
   };
 }

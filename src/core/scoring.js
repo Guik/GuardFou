@@ -223,6 +223,12 @@ export function computeScore(signals) {
     reasons.push({ id: 'unfilled-template', weight: 25, message: t('reasonUnfilledTemplate', signals.unfilledTemplate) });
   }
 
+  // A shop's terms have no reason to announce a recurring charge; sites that
+  // take a membership fee after a cheap first order have to write it there.
+  if (signals.subscriptionTerms) {
+    reasons.push({ id: 'subscription-terms', weight: 25, message: t('reasonSubscriptionTerms', signals.subscriptionTerms) });
+  }
+
   // SIRET/SIREN cross-referenced against the official French company
   // registry (recherche-entreprises.api.gouv.fr). A checksum failure is
   // weighted lighter since it could just be a typo; the registry-backed

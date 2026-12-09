@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findUnfilledTemplate } from '../src/core/terms.js';
+import { findUnfilledTemplate, findSubscriptionTerms } from '../src/core/terms.js';
 
 // From mirotte.com's terms of use (2026-12-09), as the page's text reads.
 const MIROTTE_TERMS = '1. Informations Générales Ce site web accessible à l’adresse mirotte.com est exploité par Toutefois, l’utilisation de ce site est régie par les présentes Conditions d’Utilisation.';
@@ -23,5 +23,17 @@ test('a named operator, a listed one or an e-mail hidden by Cloudflare is not a 
   assert.equal(findUnfilledTemplate('Contact : [email protected]'), null);
   assert.equal(findUnfilledTemplate('Le paiement est géré par notre prestataire Stripe.'), null);
   assert.equal(findUnfilledTemplate(null), null);
+});
+
+test('a paid membership with a recurring charge in a shop’s terms is found', () => {
+  assert.match(findSubscriptionTerms("En validant votre première commande, vous bénéficiez d'une période d'essai de 14 jours au Club. À l'issue, votre adhésion est renouvelée automatiquement au prix de 29,90 € par mois."), /^période d'essai de 14 jours au Club\. À l'issue, votre adhésion est renouvelée automatiquement/);
+  assert.match(findSubscriptionTerms('Your order includes a free trial of our VIP membership, then €39.95 per month until cancelled.'), /free trial.*€39\.95 per month/i);
+  assert.ok(findSubscriptionTerms("L'abonnement est reconduit tacitement chaque mois et prélevé automatiquement sur votre carte."));
+});
+
+test('a free loyalty programme or a one-off order is not a subscription', () => {
+  assert.equal(findSubscriptionTerms('Rejoignez notre programme de fidélité gratuit et cumulez des points à chaque commande.'), null);
+  assert.equal(findSubscriptionTerms('Le paiement complet est requis pour la validation de votre commande. Livraison 4,90 €.'), null);
+  assert.equal(findSubscriptionTerms('Abonnez-vous à notre newsletter pour recevoir nos offres.'), null);
 });
 

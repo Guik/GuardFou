@@ -215,6 +215,9 @@
   "reasonUnfilledTemplate": {
     "message": "The site's terms are a template nobody filled in (“$1”): a genuine seller writes its own name there."
   },
+  "reasonSubscriptionTerms": {
+    "message": "The shop's terms announce a paid subscription or membership (“$1”): some sites charge every month after a cheap first order."
+  },
   "reasonNoindex": {
     "message": "The page asks search engines not to list it, which on a new domain helps a site stay out of sight."
   },

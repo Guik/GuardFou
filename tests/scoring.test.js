@@ -303,3 +303,9 @@ test('terms left as a template are scored and quoted', () => {
   assert.deepEqual(verdict.reasons.map((r) => [r.id, r.weight]), [['unfilled-template', 25]]);
   assert.match(verdict.reasons[0].message, /est exploité par/);
 });
+
+test('a subscription in a shop’s terms is scored and quoted', () => {
+  const verdict = computeScore({ subscriptionTerms: 'abonnement de 29,90 € par mois' });
+  assert.deepEqual(verdict.reasons.map((r) => [r.id, r.weight]), [['subscription-terms', 25]]);
+  assert.match(verdict.reasons[0].message, /29,90 € par mois/);
+});
